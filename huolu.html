@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>汇率 · 让每一笔换汇更聪明</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 背景氛围元素 -->
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  
+  <header class="topbar glass">
+    <a class="brand" href="#rates"><span class="brand-mark">¥</span><span>汇率</span></a>
+    <nav class="nav"><a class="active" href="#rates">汇率</a><a href="#trends">曲线图</a><a href="#iphone">手机购买</a></nav>
+    <div class="live-pill"><i></i> 实时观察 <span id="updatedAt">等待同步</span></div>
+  </header>
+
+  <main>
+    <section class="hero" id="rates">
+      <div class="eyebrow">CURRENCY LAB · RMB BASE</div>
+      <h1>今天的人民币，<br><em>能换多少？</em></h1>
+      <p class="hero-copy">一眼看懂主要货币价值，提前把汇率优势留给下一次出行与购买。</p>
+      <div class="amount-card glass">
+        <div class="amount-label">我有人民币</div>
+        <div class="amount-row"><span class="currency-symbol">¥</span><input id="rmbInput" type="number" min="0" step="1" value="100" /><span class="amount-unit">CNY</span></div>
+        <div class="quick-actions"><button data-amount="100">¥100</button><button data-amount="1000">¥1,000</button><button data-amount="10000">¥10,000</button></div>
+      </div>
+    </section>
+
+    <section class="rate-grid" aria-label="主要货币汇率">
+      <!-- 货币卡片：data-rate 用于 JS 自动识别 -->
+      <article class="rate-card featured"><div class="card-top"><span class="flag">🇺🇸</span><span class="currency-name">美元 <small>USD</small></span></div><div class="rate-value" data-rate="USD">--</div><div class="rate-meta">加载中...</div></article>
+      <article class="rate-card"><div class="card-top"><span class="flag">🇯🇵</span><span class="currency-name">日元 <small>JPY</small></span></div><div class="rate-value" data-rate="JPY">--</div><div class="rate-meta">加载中...</div></article>
+      <article class="rate-card"><div class="card-top"><span class="flag">🇰🇷</span><span class="currency-name">韩元 <small>KRW</small></span></div><div class="rate-value" data-rate="KRW">--</div><div class="rate-meta">加载中...</div></article>
+      <article class="rate-card"><div class="card-top"><span class="flag">🇭🇰</span><span class="currency-name">港币 <small>HKD</small></span></div><div class="rate-value" data-rate="HKD">--</div><div class="rate-meta">加载中...</div></article>
+    </section>
+
+    <!-- 手机购汇模块 -->
+    <section class="section iphone-section" id="iphone">
+      <div class="iphone-grid">
+        <div class="phone-card glass">
+          <div class="phone-top"><div class="phone-orb"></div><h3>iPhone 17 Pro · 256GB</h3></div>
+          <div class="price-line"><span>香港官方价</span><strong>HK$ 8,599</strong></div>
+          <div class="price-line"><span>当前折合人民币</span><strong id="phoneCny">--</strong></div>
+          <div class="divider"></div>
+          <label class="slider-label">购机预算 <output id="budgetOutput">¥8,000</output></label>
+          <input id="budget" type="range" min="5000" max="15000" value="8000" step="100" />
+          <div class="saving-box"><span>以汇率 1.06 换算</span><strong id="saving">可省约 ¥0</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
